@@ -7,9 +7,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Lịch" />
   <meta name="theme-color" content="#09090b" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
   <title>Lịch — Hệ Điều Hành Học Tập PTIT</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -18,11 +15,23 @@
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    html {
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+    }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      min-height: 100dvh;
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
+    @media (max-width: 767px) {
+      input, select, textarea { font-size: 16px !important; }
+      button { touch-action: manipulation; }
+    }
+    .ios-press:active { transform: scale(0.96); transition: transform 0.08s ease; }
     body.paper-mode { background-color: #f6f1e7 !important; color: #292524 !important; }
     body.paper-mode .surface-card { background-color: #fbf8f1 !important; border-color: #e7decb !important; }
     .tab-panel { display: none; }
@@ -86,20 +95,20 @@
   </header>
 
   <!-- ==================== MOBILE BOTTOM TAB BAR (iPhone 15 Pro Max) ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-5 px-1 py-1.5">
-    <button data-tab="schedule" class="nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 safe-bottom bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border-t border-zinc-200/80 dark:border-zinc-800 grid grid-cols-5 px-1.5 pt-1.5 pb-1 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+    <button data-tab="schedule" class="nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
       <i data-lucide="calendar-days" class="w-5 h-5"></i><span>Lịch</span>
     </button>
-    <button data-tab="tasks" class="nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+    <button data-tab="tasks" class="nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
       <i data-lucide="timer" class="w-5 h-5"></i><span>Tập trung</span>
     </button>
-    <button data-tab="neural" class="nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+    <button data-tab="neural" class="nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
       <i data-lucide="brain-circuit" class="w-5 h-5"></i><span>Não bộ</span>
     </button>
-    <button data-tab="ai" class="nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+    <button data-tab="ai" class="nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
       <i data-lucide="sparkles" class="w-5 h-5"></i><span>AI</span>
     </button>
-    <button data-tab="profile" class="nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+    <button data-tab="profile" class="nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400">
       <i data-lucide="shield" class="w-5 h-5"></i><span>Hồ sơ</span>
     </button>
   </nav>
@@ -117,7 +126,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
           <h1 class="text-xl font-bold tracking-tight">Lịch học thích ứng · PTIT</h1>
-          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Chạm giờ để sửa trực tiếp, chạm mũi tên chuyển ngày trên iPhone, hoặc mở <strong>30 Mô-đun</strong> ở góc trên.</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Vuốt trái/phải để đổi ngày trên iPhone, chạm giờ để sửa nhanh, hoặc mở <strong>30 Mô-đun</strong> ở góc trên.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 no-print">
           <div class="flex items-center surface-card bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-1 rounded-xl">
@@ -573,8 +582,8 @@
   </main>
 
   <!-- ==================== 30 MODULES HUB MODAL (ZERO CLUTTER ARCHITECTURE) ==================== -->
-  <div id="modulesModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white dark:bg-zinc-900 rounded-2xl max-w-4xl w-full max-h-[88vh] shadow-2xl border border-zinc-200 dark:border-zinc-700 flex flex-col overflow-hidden">
+  <div id="modulesModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
+    <div class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-4xl w-full max-h-[88dvh] safe-bottom shadow-2xl border border-zinc-200 dark:border-zinc-700 flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-sm sm:text-base">Kho 30 Mô-đun Học Tập Vượt Thời Gian</h3>
@@ -625,8 +634,8 @@
   </div>
 
   <!-- ==================== SETTINGS MODAL ==================== -->
-  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 rounded-2xl max-w-md w-full p-5 shadow-xl border border-zinc-200 dark:border-zinc-700 space-y-4 max-h-[85vh] overflow-y-auto custom-scroll">
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 pb-7 sm:pb-5 shadow-xl border-t sm:border border-zinc-200 dark:border-zinc-700 space-y-4 max-h-[88dvh] safe-bottom overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-sm">Cài đặt API &amp; Kho lưu trữ 100 năm</h3>
         <button id="closeApiModalBtn" class="p-1 text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -681,8 +690,8 @@
   </div>
 
   <!-- ==================== MODAL: ADD BLOCK ==================== -->
-  <div id="blockModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 rounded-2xl max-w-sm w-full p-5 shadow-xl border border-zinc-200 dark:border-zinc-700 space-y-4">
+  <div id="blockModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 pb-7 sm:pb-5 shadow-xl border-t sm:border border-zinc-200 dark:border-zinc-700 space-y-4 safe-bottom">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-sm">Thêm ca tự học</h3>
         <button id="closeBlockModalBtn" class="p-1 text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -784,7 +793,7 @@
       sandglassMode: false,
       activeWeek: 'w18',
       viewMode: window.innerWidth < 768 ? 'today' : 'week',
-      selectedDayIdx: 1,
+      selectedDayIdx: (new Date().getDay() + 6) % 7,
       activeMode: 'balanced',
       chronotype: 'balanced',
       showSchool: true,
@@ -932,7 +941,7 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById(`tab-${tabId}`)?.classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.className = b.dataset.tab === tabId ? 'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-xs' : 'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-zinc-500 dark:text-zinc-400');
-      document.querySelectorAll('.nav-btn-m').forEach(b => b.className = b.dataset.tab === tabId ? 'nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-indigo-600 dark:text-indigo-400' : 'nav-btn-m flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold text-zinc-500 dark:text-zinc-400');
+      document.querySelectorAll('.nav-btn-m').forEach(b => b.className = b.dataset.tab === tabId ? 'nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-indigo-600 dark:text-indigo-400' : 'nav-btn-m ios-press min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400');
       if (tabId === 'neural') drawNeuralConstellation();
       if (tabId === 'profile') renderProfile();
     }
@@ -1024,11 +1033,11 @@
               <div class="flex items-center justify-between gap-1">
                 ${isSchool ? `<span class="text-[10px] font-semibold opacity-75">${escapeHtml(item.time)}</span><span class="text-[9px] font-bold uppercase opacity-60">Trường</span>`
                   : `<button data-edit-time="${item.id}" title="Chạm để đổi nhanh khung giờ" class="text-[10px] font-semibold opacity-80 hover:underline">${escapeHtml(item.time)}</button>
-                    <div class="flex items-center gap-1 no-print">
-                      <button data-done-block="${item.id}" title="Xong" class="hover:text-emerald-600"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i></button>
-                      <button data-prev-day="${item.id}" title="Lùi về ngày trước" class="hover:text-indigo-600"><i data-lucide="arrow-left-circle" class="w-3.5 h-3.5"></i></button>
-                      <button data-next-day="${item.id}" title="Đẩy sang ngày sau" class="hover:text-indigo-600"><i data-lucide="arrow-right-circle" class="w-3.5 h-3.5"></i></button>
-                      <button data-del-block="${item.id}" title="Xóa" class="hover:text-rose-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                    <div class="flex items-center gap-0.5 no-print">
+                      <button data-done-block="${item.id}" title="Xong" class="p-1.5 sm:p-0.5 rounded-lg hover:text-emerald-600 ios-press"><i data-lucide="check-circle-2" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i></button>
+                      <button data-prev-day="${item.id}" title="Lùi về ngày trước" class="p-1.5 sm:p-0.5 rounded-lg hover:text-indigo-600 ios-press"><i data-lucide="arrow-left-circle" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i></button>
+                      <button data-next-day="${item.id}" title="Đẩy sang ngày sau" class="p-1.5 sm:p-0.5 rounded-lg hover:text-indigo-600 ios-press"><i data-lucide="arrow-right-circle" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i></button>
+                      <button data-del-block="${item.id}" title="Xóa" class="p-1.5 sm:p-0.5 rounded-lg hover:text-rose-600 ios-press"><i data-lucide="x" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i></button>
                     </div>`}
               </div>
               <div class="font-semibold leading-snug">${escapeHtml(item.title)}</div>
@@ -1814,11 +1823,28 @@
     });
     document.getElementById('profileOpenSettingsBtn').addEventListener('click', openApiModal);
 
+    // ==================== iPHONE 15 PRO MAX TOUCH SWIPE (TODAY VIEW) ====================
+    let touchStartX = 0, touchStartY = 0;
+    const gridSwipeEl = document.getElementById('weeklyGrid');
+    gridSwipeEl.addEventListener('touchstart', (e) => {
+      if (state.viewMode !== 'today' || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    gridSwipeEl.addEventListener('touchend', (e) => {
+      if (state.viewMode !== 'today' || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        state.selectedDayIdx = (state.selectedDayIdx + (dx < 0 ? 1 : 6)) % 7;
+        saveState(); renderSchedule();
+      }
+    }, { passive: true });
+
     function initAll() {
       applyTheme(); updateApiBadge(); updateBioEnergyUI(); renderTopSmartBanner(); renderSchedule(); renderTasks(); renderHeatmap(); renderGpa(); renderFlashcard(); renderCoach(); updateTimerUI(); renderProfile();
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
-    if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
     initAll();
   </script>
 </body>
