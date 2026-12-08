@@ -1,0 +1,14 @@
+{
+  "name": "Lịch — Học Tập & Học Bổng PTIT",
+  "short_name": "Lịch",
+  "description": "Ứng dụng Lịch — 30 mô-đun học tập khoa học, Hồ sơ RPG & ôn thi học bổng PTIT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#1e1b4b",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
