@@ -34,6 +34,15 @@
     .ios-press:active { transform: scale(0.96); transition: transform 0.08s ease; }
     body.paper-mode { background-color: #f6f1e7 !important; color: #292524 !important; }
     body.paper-mode .surface-card { background-color: #fbf8f1 !important; border-color: #e7decb !important; }
+    body.neon-mode { background-color: #000000 !important; color: #e2f1ff !important; }
+    body.neon-mode header, body.neon-mode nav.md\:hidden { background-color: rgba(0, 0, 0, 0.90) !important; border-color: rgba(34, 211, 238, 0.24) !important; }
+    body.neon-mode .surface-card { background-color: rgba(9, 13, 24, 0.94) !important; border-color: rgba(56, 189, 248, 0.22) !important; box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.08), 0 8px 28px -12px rgba(6, 182, 212, 0.22); }
+    .cloze-chip { display: inline-block; padding: 0 6px; margin: 0 1px; border-radius: 6px; background: rgba(99,102,241,0.22); color: transparent; border: 1px dashed rgba(99,102,241,0.65); cursor: pointer; user-select: none; transition: all 0.16s ease; }
+    .cloze-chip.revealed { background: rgba(16,185,129,0.16); color: inherit; border: 1px solid rgba(16,185,129,0.45); font-weight: 700; }
+    body.neon-mode .nav-btn-m.text-indigo-600, body.neon-mode .nav-btn-m.dark\:text-indigo-400 { color: #22d3ee !important; text-shadow: 0 0 12px rgba(34, 211, 238, 0.55); }
+    .ios-sheet { max-height: calc(var(--vvh, 100dvh) - 24px); -webkit-overflow-scrolling: touch; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.16s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
@@ -49,7 +58,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200">
+<body class="min-h-[100dvh] flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200">
 
   <!-- ==================== HEADER ==================== -->
   <header class="sticky top-0 z-30 safe-top bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
@@ -69,24 +78,24 @@
         <button data-tab="profile" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-zinc-500 dark:text-zinc-400">Hồ sơ</button>
       </nav>
 
-      <!-- Minimal Utility Strip -->
+      <!-- Minimal Utility Strip (iPhone 15 Pro Max Thumb-Friendly) -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="openModulesBtn" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-xs">
+        <button id="openModulesBtn" class="ios-press min-h-[38px] flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shadow-xs">
           <i data-lucide="grid-2x2" class="w-3.5 h-3.5"></i><span>30 Mô-đun</span>
         </button>
-        <button id="voiceCmdBtn" title="Ra lệnh giọng nói" class="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+        <button id="voiceCmdBtn" title="Ra lệnh giọng nói" class="ios-press min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
           <i data-lucide="mic" class="w-4 h-4"></i>
         </button>
-        <button id="openCmdBtn" title="Lệnh nhanh (Ctrl+K)" class="hidden sm:flex items-center gap-1 px-2 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-[11px] font-medium text-zinc-500">
+        <button id="openCmdBtn" title="Lệnh nhanh (Ctrl+K)" class="hidden sm:flex items-center gap-1 min-h-[38px] px-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-[11px] font-medium text-zinc-500">
           <span>⌘K</span>
         </button>
-        <button id="undoBtn" title="Hoàn tác (Ctrl+Z)" class="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 disabled:opacity-30" disabled>
+        <button id="undoBtn" title="Hoàn tác (Ctrl+Z)" class="ios-press min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 disabled:hidden sm:disabled:flex sm:disabled:opacity-30" disabled>
           <i data-lucide="undo-2" class="w-4 h-4"></i>
         </button>
-        <button id="themeToggleBtn" title="Sáng / Tối / Giấy E-Ink" class="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300">
+        <button id="themeToggleBtn" title="Sáng / Tối / Pro Neon / Giấy E-Ink" class="ios-press min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300">
           <i data-lucide="contrast" class="w-4 h-4"></i>
         </button>
-        <button id="openApiModalBtn" class="flex items-center gap-1.5 px-2 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-medium">
+        <button id="openApiModalBtn" class="ios-press min-h-[38px] flex items-center gap-1.5 px-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-medium">
           <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="apiStatusText" class="hidden sm:inline">API</span>
         </button>
@@ -146,62 +155,100 @@
         </div>
       </div>
 
-      <!-- Circadian Bio-Energy Bar -->
-      <div class="surface-card bg-gradient-to-r from-indigo-600/10 via-cyan-500/10 to-emerald-500/10 dark:from-indigo-950/60 dark:via-zinc-900 dark:to-cyan-950/40 rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
-        <div class="space-y-0.5 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-              <i data-lucide="activity" class="w-4 h-4"></i> Năng lượng não bộ:
-            </span>
-            <span id="bioEnergyBadge" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">85% · Đỉnh cao</span>
-            <select id="chronotypeSelect" class="text-[11px] font-semibold rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white/80 dark:bg-zinc-900 px-2 py-0.5">
-              <option value="early">Nhịp: Chim sớm</option>
-              <option value="balanced" selected>Nhịp: Cân bằng</option>
-              <option value="owl">Nhịp: Cú đêm</option>
-            </select>
+      <!-- First-Time Quick Welcome Strip (1-tap dismiss, zero clutter) -->
+      <div id="onboardingStrip" class="hidden surface-card rounded-2xl border border-cyan-300/60 dark:border-cyan-800/60 bg-gradient-to-r from-cyan-50/80 to-indigo-50/80 dark:from-cyan-950/40 dark:to-indigo-950/40 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs no-print">
+        <div class="leading-relaxed">
+          <span class="font-bold text-indigo-700 dark:text-cyan-300">Chào bạn mới!</span>
+          <span class="text-zinc-600 dark:text-zinc-300"> Vuốt trái/phải đổi ngày · Chạm giờ để sửa nhanh · Bấm nút <strong>+</strong> góc phải để thêm việc trong 2 giây.</span>
+        </div>
+        <button id="dismissOnboardingBtn" class="ios-press shrink-0 px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-cyan-500 dark:text-zinc-950 text-white font-bold text-[11px]">Đã hiểu</button>
+      </div>
+
+      <!-- Live Now / Next Class Countdown Card (Pro Neon Signature) -->
+      <div id="liveNextCard" class="surface-card rounded-2xl border border-indigo-200/80 dark:border-cyan-500/25 bg-white dark:bg-zinc-900/90 px-4 py-3 flex items-center justify-between gap-3 shadow-xs no-print">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+            <span id="liveStatusLabel" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Đang cập nhật lịch hôm nay...</span>
           </div>
-          <p id="bioEnergyAdvice" class="text-[11px] text-zinc-600 dark:text-zinc-400"></p>
+          <div id="liveNextTitle" class="font-bold text-sm sm:text-base truncate mt-0.5">Sẵn sàng cho phiên học PTIT</div>
+          <div id="liveNextMeta" class="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">Chạm "Học ngay" để vào Pomodoro cùng môn này</div>
         </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <input id="bioEnergySlider" type="range" min="20" max="100" step="5" value="85" class="w-32 sm:w-40 accent-indigo-600" />
-          <button id="adaptScheduleBioBtn" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Thích nghi</button>
-        </div>
+        <button id="liveStartFocusBtn" class="ios-press shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs">
+          <i data-lucide="play" class="w-3.5 h-3.5"></i><span>Học ngay</span>
+        </button>
       </div>
 
-      <!-- Compact Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
-          <div class="text-[11px] text-zinc-500">Học trên trường</div>
-          <div id="statSchoolHours" class="text-lg font-bold mt-0.5">0h</div>
-        </div>
-        <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
-          <div class="text-[11px] text-zinc-500">Tự học khoa học</div>
-          <div id="statStudyHours" class="text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0h</div>
-        </div>
-        <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
-          <div class="text-[11px] text-zinc-500">GPA / CPA (4.0)</div>
-          <div id="statGpaPreview" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">3.76</div>
-        </div>
-        <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
-          <div class="text-[11px] text-zinc-500">Xác suất học bổng</div>
-          <div id="statScholarshipProb" class="text-lg font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">95%</div>
-        </div>
+      <!-- Mobile Compact Toggle for Advanced Controls (Keeps Schedule Above the Fold on iPhone 15 Pro Max) -->
+      <div class="flex md:hidden items-center justify-between gap-2 no-print">
+        <button id="toggleScheduleControlsBtn" class="ios-press flex-1 surface-card bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+          <span class="flex items-center gap-1.5 truncate"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i><span id="compactControlSummary" class="truncate">Não 85% · Chế độ &amp; Thống kê</span></span>
+          <i id="compactControlChevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 shrink-0 transition-transform"></i>
+        </button>
+        <button id="mobileQuickAddBtn" class="ios-press px-3 py-2 rounded-xl bg-zinc-900 dark:bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1 shrink-0">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Thêm ca</span>
+        </button>
       </div>
 
-      <!-- Mode Controls -->
-      <div class="surface-card bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 no-print">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button data-mode="balanced" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Xen kẽ + Spaced Rep</button>
-          <button data-mode="gpa_sprint" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Nước rút GPA</button>
-          <button data-mode="deep_work" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Ultradian 90/20</button>
+      <!-- Collapsible Advanced Controls Wrapper (Hidden by default on mobile for zero clutter, always visible on md+) -->
+      <div id="scheduleAdvancedPanel" class="hidden md:block space-y-3">
+        <!-- Circadian Bio-Energy Bar -->
+        <div class="surface-card bg-gradient-to-r from-indigo-600/10 via-cyan-500/10 to-emerald-500/10 dark:from-indigo-950/60 dark:via-zinc-900 dark:to-cyan-950/40 rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+          <div class="space-y-0.5 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+                <i data-lucide="activity" class="w-4 h-4"></i> Năng lượng não bộ:
+              </span>
+              <span id="bioEnergyBadge" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">85% · Đỉnh cao</span>
+              <select id="chronotypeSelect" class="text-[11px] font-semibold rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white/80 dark:bg-zinc-900 px-2 py-0.5">
+                <option value="early">Nhịp: Chim sớm</option>
+                <option value="balanced" selected>Nhịp: Cân bằng</option>
+                <option value="owl">Nhịp: Cú đêm</option>
+              </select>
+            </div>
+            <p id="bioEnergyAdvice" class="text-[11px] text-zinc-600 dark:text-zinc-400"></p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <input id="bioEnergySlider" type="range" min="20" max="100" step="5" value="85" class="w-32 sm:w-40 accent-indigo-600" />
+            <button id="adaptScheduleBioBtn" class="ios-press px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Thích nghi</button>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5">
-          <label class="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
-            <input id="toggleSchoolCheckbox" type="checkbox" checked class="rounded text-indigo-600" /><span>Lịch trường</span>
-          </label>
-          <button id="openAddBlockBtn" class="px-3 py-1.5 rounded-lg bg-zinc-900 dark:bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm ca
-          </button>
+
+        <!-- Compact Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
+            <div class="text-[11px] text-zinc-500">Học trên trường</div>
+            <div id="statSchoolHours" class="text-lg font-bold mt-0.5">0h</div>
+          </div>
+          <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
+            <div class="text-[11px] text-zinc-500">Tự học khoa học</div>
+            <div id="statStudyHours" class="text-lg font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">0h</div>
+          </div>
+          <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
+            <div class="text-[11px] text-zinc-500">GPA / CPA (4.0)</div>
+            <div id="statGpaPreview" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">3.76</div>
+          </div>
+          <div class="surface-card bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200/80 dark:border-zinc-800 px-3.5 py-2.5">
+            <div class="text-[11px] text-zinc-500">Xác suất học bổng</div>
+            <div id="statScholarshipProb" class="text-lg font-bold text-cyan-600 dark:text-cyan-400 mt-0.5">95%</div>
+          </div>
+        </div>
+
+        <!-- Mode Controls -->
+        <div class="surface-card bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-3 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 no-print">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-mode="balanced" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Xen kẽ + Spaced Rep</button>
+            <button data-mode="gpa_sprint" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Nước rút GPA</button>
+            <button data-mode="deep_work" class="mode-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Ultradian 90/20</button>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <label class="flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
+              <input id="toggleSchoolCheckbox" type="checkbox" checked class="rounded text-indigo-600" /><span>Lịch trường</span>
+            </label>
+            <button id="openAddBlockBtn" class="px-3 py-1.5 rounded-lg bg-zinc-900 dark:bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm ca
+            </button>
+          </div>
         </div>
       </div>
 
@@ -320,8 +367,16 @@
           </div>
           <div id="selectedNodeInfo" class="text-xs bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-1.5 text-cyan-300">Chạm 1 môn để củng cố trí nhớ</div>
         </div>
-        <div class="relative h-52 w-full rounded-xl bg-zinc-900/60 border border-zinc-800/80 overflow-hidden">
+        <div class="relative h-56 w-full rounded-xl bg-zinc-900/60 border border-zinc-800/80 overflow-hidden">
           <canvas id="neuralCanvas" class="w-full h-full cursor-pointer"></canvas>
+        </div>
+        <div id="neuralActionBar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+          <span id="neuralSelectedLabel" class="font-semibold text-cyan-300"></span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="neuralJumpFcBtn" class="ios-press px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold">Ôn Flashcard môn này</button>
+            <button id="neuralStartFocusBtn" class="ios-press px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-semibold">Học 25p môn này</button>
+            <button id="neuralBoostBtn" class="ios-press px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-semibold">+3% Độ thuộc</button>
+          </div>
         </div>
       </div>
 
@@ -346,9 +401,20 @@
 
         <div class="lg:col-span-6 surface-card bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 p-5 flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between">
-            <div>
-              <h2 class="font-bold text-base">Flashcard Leitner / SM-2</h2>
-              <p class="text-xs text-zinc-500">Hỗ trợ Bionic Reading &amp; Hỏi-Đáp Giọng nói</p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-bold text-base">Flashcard FSRS / SM-2</h2>
+                <select id="fcFilterSubject" class="text-[11px] font-semibold rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2 py-0.5">
+                  <option value="all">Tất cả môn</option>
+                  <option value="blindspot">🎯 Chỉ lỗ hổng (Sàng lọc ngược)</option>
+                  <option value="Đại số">Đại số</option>
+                  <option value="Giải tích 1">Giải tích 1</option>
+                  <option value="Lập trình">Lập trình</option>
+                  <option value="Triết học">Triết học</option>
+                  <option value="AI">AI</option>
+                </select>
+              </div>
+              <p class="text-xs text-zinc-500">Chạm để lật · Vuốt trái/phải đổi thẻ trên iPhone</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="toggleBionicBtn" title="Bật/Tắt Bionic Reading" class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold">Bionic</button>
@@ -583,7 +649,7 @@
 
   <!-- ==================== 30 MODULES HUB MODAL (ZERO CLUTTER ARCHITECTURE) ==================== -->
   <div id="modulesModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5">
-    <div class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-4xl w-full max-h-[88dvh] safe-bottom shadow-2xl border border-zinc-200 dark:border-zinc-700 flex flex-col overflow-hidden">
+    <div class="ios-sheet bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-4xl w-full max-h-[88dvh] safe-bottom shadow-2xl border border-zinc-200 dark:border-zinc-700 flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
         <div>
           <h3 class="font-bold text-sm sm:text-base">Kho 30 Mô-đun Học Tập Vượt Thời Gian</h3>
@@ -614,7 +680,7 @@
 
   <!-- ==================== ZEN OVERLAY ==================== -->
   <div id="zenOverlay" class="hidden fixed inset-0 z-50 bg-zinc-950 text-white flex flex-col items-center justify-center p-6 text-center space-y-6">
-    <button id="exitZenBtn" class="absolute top-6 right-5 px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-semibold">Thoát Zen</button>
+    <button id="exitZenBtn" class="ios-press absolute top-[calc(16px+env(safe-area-inset-top))] right-5 px-3.5 py-2 rounded-xl bg-zinc-800 text-xs font-semibold">Thoát Zen</button>
     <div id="zenPhaseLabel" class="text-xs font-bold uppercase tracking-widest text-indigo-400">Tập trung sâu</div>
     <div id="zenTimerDisplay" class="text-7xl sm:text-8xl font-bold tabular-nums">25:00</div>
     <p id="zenTaskLabel" class="text-sm text-zinc-400 max-w-md"></p>
@@ -635,7 +701,7 @@
 
   <!-- ==================== SETTINGS MODAL ==================== -->
   <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 pb-7 sm:pb-5 shadow-xl border-t sm:border border-zinc-200 dark:border-zinc-700 space-y-4 max-h-[88dvh] safe-bottom overflow-y-auto custom-scroll">
+    <div class="ios-sheet bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 pb-7 sm:pb-5 shadow-xl border-t sm:border border-zinc-200 dark:border-zinc-700 space-y-4 max-h-[88dvh] safe-bottom overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-sm">Cài đặt API &amp; Kho lưu trữ 100 năm</h3>
         <button id="closeApiModalBtn" class="p-1 text-zinc-400"><i data-lucide="x" class="w-4 h-4"></i></button>
@@ -685,6 +751,7 @@
           <button id="exportJsonBtn" type="button" class="flex-1 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold">Xuất Vault .json</button>
           <label class="flex-1 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-center cursor-pointer">Nhập Vault<input id="importJsonInput" type="file" accept=".json" class="hidden" /></label>
         </div>
+        <button id="rollbackSnapshotBtn" type="button" class="hidden w-full py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">Khôi phục bản an toàn trước khi nhập</button>
       </div>
     </div>
   </div>
@@ -723,8 +790,32 @@
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toastContainer" class="fixed bottom-20 md:bottom-4 right-4 z-50 space-y-2 max-w-xs"></div>
+  <!-- iPhone 15 Pro Max One-Handed Quick Action FAB -->
+  <div id="quickFabWrap" class="md:hidden fixed bottom-[calc(74px+env(safe-area-inset-bottom))] right-4 z-40 flex flex-col items-end gap-2 no-print">
+    <div id="quickFabMenu" class="hidden flex flex-col items-end gap-1.5 mb-1">
+      <button id="fabAddBlockBtn" class="ios-press px-3.5 py-2 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold shadow-lg border border-zinc-700 flex items-center gap-1.5">
+        <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-cyan-400"></i><span>+ Ca tự học</span>
+      </button>
+      <button id="fabQuickTaskBtn" class="ios-press px-3.5 py-2 rounded-full bg-zinc-900 dark:bg-zinc-800 text-white text-xs font-semibold shadow-lg border border-zinc-700 flex items-center gap-1.5">
+        <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i><span>+ Việc 2 phút</span>
+      </button>
+      <button id="fabFocusNowBtn" class="ios-press px-3.5 py-2 rounded-full bg-indigo-600 text-white text-xs font-semibold shadow-lg flex items-center gap-1.5">
+        <i data-lucide="timer" class="w-3.5 h-3.5"></i><span>Vào Pomodoro ngay</span>
+      </button>
+    </div>
+    <button id="quickFabBtn" aria-label="Thao tác nhanh" class="ios-press w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-xl flex items-center justify-center ring-2 ring-white/20">
+      <i data-lucide="plus" class="w-6 h-6 transition-transform" id="quickFabIcon"></i>
+    </button>
+  </div>
+
+  <!-- iOS Safari Keyboard Dismiss Bar -->
+  <div id="iosKbBar" class="hidden fixed inset-x-0 z-[60] bg-zinc-100/95 dark:bg-zinc-900/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 px-4 py-1.5 flex items-center justify-between md:hidden">
+    <span class="text-[11px] text-zinc-500">Đang nhập liệu · Lịch PTIT</span>
+    <button id="iosKbDoneBtn" type="button" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">Xong</button>
+  </div>
+
+  <!-- Toast (Safe-Area Aware on iPhone 15 Pro Max) -->
+  <div id="toastContainer" class="fixed bottom-[calc(86px+env(safe-area-inset-bottom))] md:bottom-5 left-4 right-4 sm:left-auto z-50 space-y-2 sm:max-w-xs pointer-events-none"></div>
 
   <script>
     const STORAGE_KEY = 'vua_ptit_2126_v6';
@@ -864,8 +955,55 @@
       coachChat: [{ role: 'ai', text: 'Chào bạn! Toàn bộ 30 mô-đun Quá khứ – Hiện tại – Tương lai đã sẵn sàng trong nút "30 Mô-đun" mà không làm rối giao diện chính.' }]
     };
 
-    function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); return r ? { ...structuredClone(defaultState), ...JSON.parse(r) } : structuredClone(defaultState); } catch (e) { return structuredClone(defaultState); } }
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+    const SNAPSHOT_KEY = STORAGE_KEY + '_last_good';
+    function deepMergeDefaults(defObj, savedObj) {
+      if (!savedObj || typeof savedObj !== 'object' || Array.isArray(savedObj)) return savedObj !== undefined ? savedObj : structuredClone(defObj);
+      const out = structuredClone(defObj);
+      Object.keys(savedObj).forEach(k => {
+        const sv = savedObj[k], dv = out[k];
+        if (sv && typeof sv === 'object' && !Array.isArray(sv) && dv && typeof dv === 'object' && !Array.isArray(dv)) {
+          out[k] = deepMergeDefaults(dv, sv);
+        } else if (sv !== undefined) {
+          out[k] = sv;
+        }
+      });
+      return out;
+    }
+    function loadState() {
+      try {
+        const r = localStorage.getItem(STORAGE_KEY);
+        if (r) return deepMergeDefaults(defaultState, JSON.parse(r));
+      } catch (e) {}
+      const fresh = structuredClone(defaultState);
+      if (typeof window !== 'undefined' && window.innerWidth < 768) {
+        fresh.viewMode = 'today';
+        fresh.selectedDayIdx = (new Date().getDay() + 6) % 7;
+      }
+      return fresh;
+    }
+    let _saveDebounceTimer = null;
+    function saveState() {
+      if (_saveDebounceTimer) { clearTimeout(_saveDebounceTimer); _saveDebounceTimer = null; }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function saveStateDebounced(delay = 240) {
+      if (_saveDebounceTimer) clearTimeout(_saveDebounceTimer);
+      _saveDebounceTimer = setTimeout(() => { _saveDebounceTimer = null; saveState(); }, delay);
+    }
+    window.addEventListener('pagehide', saveState);
+    function saveSafetySnapshot() {
+      try {
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(state));
+        document.getElementById('rollbackSnapshotBtn')?.classList.remove('hidden');
+      } catch (e) {}
+    }
+    function refreshIcons(rootEl) {
+      if (typeof lucide === 'undefined') return;
+      try {
+        if (rootEl && rootEl.querySelectorAll && !rootEl.querySelector('[data-lucide]')) return;
+        lucide.createIcons(rootEl ? { root: rootEl } : undefined);
+      } catch (e) { try { lucide.createIcons(); } catch (_) {} }
+    }
 
     let state = loadState();
     if (!state.studyBlocksByWeek) {
@@ -906,16 +1044,21 @@
       saveState(); renderHeatmap();
     }
 
-    // ==================== THEME (LIGHT / DARK / PAPER E-INK) ====================
+    // ==================== THEME (LIGHT / DARK / PRO NEON OLED / PAPER E-INK) ====================
     function applyTheme() {
-      document.documentElement.classList.toggle('dark', state.themeMode === 'dark');
+      const isDarkLike = state.themeMode === 'dark' || state.themeMode === 'neon';
+      document.documentElement.classList.toggle('dark', isDarkLike);
+      document.body.classList.toggle('neon-mode', state.themeMode === 'neon');
       document.body.classList.toggle('paper-mode', state.themeMode === 'paper');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', state.themeMode === 'neon' ? '#05070d' : (state.themeMode === 'dark' ? '#09090b' : (state.themeMode === 'paper' ? '#f6f1e7' : '#ffffff')));
     }
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
-      const order = ['light', 'dark', 'paper'];
-      state.themeMode = order[(order.indexOf(state.themeMode) + 1) % 3];
+      const order = ['light', 'dark', 'neon', 'paper'];
+      state.themeMode = order[(order.indexOf(state.themeMode) + 1) % order.length];
       applyTheme(); saveState();
-      showToast(state.themeMode === 'dark' ? 'Chế độ Tối (Dark Mode)' : (state.themeMode === 'paper' ? 'Chế độ Giấy E-Ink dịu mắt' : 'Chế độ Sáng'));
+      const labels = { light: 'Chế độ Sáng', dark: 'Chế độ Tối (Dark Mode)', neon: 'Chế độ Pro Neon OLED (Tối ưu iPhone 15 Pro Max)', paper: 'Chế độ Giấy E-Ink dịu mắt' };
+      showToast(labels[state.themeMode] || 'Đã đổi giao diện');
     });
 
     function renderTopSmartBanner() {
@@ -957,7 +1100,7 @@
       else if (v >= 50) { b.textContent = `${v}% · Ổn định`; b.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800'; adv.textContent = 'Phù hợp học xen kẽ bài tập vừa sức + lật Flashcard SM-2.'; }
       else { b.textContent = `${v}% · Cần phục hồi`; b.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800'; adv.textContent = 'Não mệt — bấm Thích nghi để đổi sang ôn nhẹ & Hít thở Box Breathing.'; }
     }
-    document.getElementById('bioEnergySlider').addEventListener('input', (e) => { state.bioEnergy = Number(e.target.value); saveState(); updateBioEnergyUI(); });
+    document.getElementById('bioEnergySlider').addEventListener('input', (e) => { state.bioEnergy = Number(e.target.value); requestAnimationFrame(updateBioEnergyUI); saveStateDebounced(220); });
     document.getElementById('chronotypeSelect').addEventListener('change', (e) => {
       pushUndo(); state.chronotype = e.target.value;
       getStudyBlocks().forEach(b => {
@@ -1002,8 +1145,10 @@
           const btn = document.createElement('button');
           btn.className = idx === state.selectedDayIdx ? 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shrink-0' : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 shrink-0';
           btn.textContent = d; btn.addEventListener('click', () => { state.selectedDayIdx = idx; saveState(); renderSchedule(); });
+          if (idx === state.selectedDayIdx) btn.dataset.activeDayPill = '1';
           todayBar.appendChild(btn);
         });
+        requestAnimationFrame(() => { todayBar.querySelector('[data-active-day-pill]')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
         grid.className = 'grid grid-cols-1 max-w-2xl mx-auto gap-3';
       } else { todayBar.classList.add('hidden'); grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 min-w-[280px]'; }
 
@@ -1050,21 +1195,27 @@
         grid.appendChild(col);
       });
 
-      grid.querySelectorAll('[data-edit-time]').forEach(btn => btn.addEventListener('click', () => {
-        const b = getStudyBlocks().find(x => x.id === btn.dataset.editTime);
-        if (!b) return;
-        const slots = ['08:30 - 10:00', '14:30 - 16:00', '16:30 - 18:00', '19:30 - 21:00', '21:00 - 22:15'];
-        b.time = slots[(slots.indexOf(b.time) + 1) % slots.length];
-        saveState(); renderSchedule(); showToast(`Đổi giờ sang ${b.time}`);
-      }));
-      grid.querySelectorAll('[data-done-block]').forEach(btn => btn.addEventListener('click', () => { const b = getStudyBlocks().find(x => x.id === btn.dataset.doneBlock); if (b) { b.done = !b.done; if (b.done) bumpTodayHeatmap(); saveState(); renderSchedule(); } }));
-      grid.querySelectorAll('[data-prev-day]').forEach(btn => btn.addEventListener('click', () => { const b = getStudyBlocks().find(x => x.id === btn.dataset.prevDay); if (b) { pushUndo(); b.day = (b.day + 6) % 7; saveState(); renderSchedule(); } }));
-      grid.querySelectorAll('[data-next-day]').forEach(btn => btn.addEventListener('click', () => { const b = getStudyBlocks().find(x => x.id === btn.dataset.nextDay); if (b) { pushUndo(); b.day = (b.day + 1) % 7; saveState(); renderSchedule(); } }));
-      grid.querySelectorAll('[data-del-block]').forEach(btn => btn.addEventListener('click', () => { pushUndo(); setStudyBlocks(getStudyBlocks().filter(x => x.id !== btn.dataset.delBlock)); saveState(); renderSchedule(); }));
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+      refreshIcons(grid);
     }
 
-    document.querySelectorAll('.week-btn').forEach(b => b.addEventListener('click', () => { state.activeWeek = b.dataset.week; saveState(); renderSchedule(); }));
+    document.getElementById('weeklyGrid').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-time]');
+      if (editBtn) {
+        const b = getStudyBlocks().find(x => x.id === editBtn.dataset.editTime); if (!b) return;
+        const slots = ['08:30 - 10:00', '14:30 - 16:00', '16:30 - 18:00', '19:30 - 21:00', '21:00 - 22:15'];
+        b.time = slots[(slots.indexOf(b.time) + 1) % slots.length];
+        saveState(); renderSchedule(); renderLiveNextCard(); showToast(`Đổi giờ sang ${b.time}`); return;
+      }
+      const doneBtn = e.target.closest('[data-done-block]');
+      if (doneBtn) { const b = getStudyBlocks().find(x => x.id === doneBtn.dataset.doneBlock); if (b) { b.done = !b.done; if (b.done) bumpTodayHeatmap(); saveState(); renderSchedule(); renderLiveNextCard(); } return; }
+      const prevBtn = e.target.closest('[data-prev-day]');
+      if (prevBtn) { const b = getStudyBlocks().find(x => x.id === prevBtn.dataset.prevDay); if (b) { pushUndo(); b.day = (b.day + 6) % 7; saveState(); renderSchedule(); renderLiveNextCard(); } return; }
+      const nextBtn = e.target.closest('[data-next-day]');
+      if (nextBtn) { const b = getStudyBlocks().find(x => x.id === nextBtn.dataset.nextDay); if (b) { pushUndo(); b.day = (b.day + 1) % 7; saveState(); renderSchedule(); renderLiveNextCard(); } return; }
+      const delBtn = e.target.closest('[data-del-block]');
+      if (delBtn) { pushUndo(); setStudyBlocks(getStudyBlocks().filter(x => x.id !== delBtn.dataset.delBlock)); saveState(); renderSchedule(); renderLiveNextCard(); }
+    });
+    document.querySelectorAll('.week-btn').forEach(b => b.addEventListener('click', () => { state.activeWeek = b.dataset.week; saveState(); renderSchedule(); renderLiveNextCard(); }));
     document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => { state.viewMode = b.dataset.view; saveState(); renderSchedule(); }));
     document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => { pushUndo(); state.activeMode = b.dataset.mode; setStudyBlocks(structuredClone(OPTIMIZED_PRESETS[state.activeMode])); saveState(); renderSchedule(); }));
     document.getElementById('toggleSchoolCheckbox').addEventListener('change', (e) => { state.showSchool = e.target.checked; saveState(); renderSchedule(); });
@@ -1303,29 +1454,75 @@
     }));
 
     // ==================== NEURAL CONSTELLATION, GPA, FLASHCARD (BIONIC + SPEECH) ====================
-    let neuralNodes = [];
+    let neuralNodes = [], selectedCourseId = null, fcSubjectFilter = 'all';
+    const COURSE_SHORT_LABELS = { c1: 'Đại số', c2: 'Giải tích 1', c3: 'Tin học & LT', c4: 'Triết học', c5: 'CN số & AI' };
+    const COURSE_FC_SUBJECT = { c1: 'Đại số', c2: 'Giải tích 1', c3: 'Lập trình', c4: 'Triết học', c5: 'AI' };
     function drawNeuralConstellation() {
       const canvas = document.getElementById('neuralCanvas'); if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-      const w = Math.max(300, rect.width || 600), h = Math.max(200, rect.height || 208);
+      const w = Math.max(280, rect.width || 600), h = Math.max(210, rect.height || 224);
+      const compact = w < 480;
       canvas.width = w * dpr; canvas.height = h * dpr;
       const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
-      const pos = [[0.18,0.45],[0.40,0.28],[0.62,0.32],[0.82,0.55],[0.46,0.72]];
-      neuralNodes = state.courses.map((c, i) => ({ ...c, x: pos[i%5][0]*w, y: pos[i%5][1]*h, r: 17 + c.credits*3 }));
-      ctx.strokeStyle = 'rgba(99,102,241,0.3)'; ctx.lineWidth = 1.5;
-      for (let i=0;i<neuralNodes.length;i++) for (let j=i+1;j<neuralNodes.length;j++) { ctx.beginPath(); ctx.moveTo(neuralNodes[i].x,neuralNodes[i].y); ctx.lineTo(neuralNodes[j].x,neuralNodes[j].y); ctx.stroke(); }
+      const pos = compact ? [[0.18,0.34],[0.48,0.22],[0.80,0.34],[0.70,0.72],[0.30,0.72]] : [[0.16,0.44],[0.38,0.26],[0.62,0.30],[0.82,0.54],[0.46,0.72]];
+      neuralNodes = state.courses.map((c, i) => ({ ...c, x: pos[i%5][0]*w, y: pos[i%5][1]*h, r: (compact ? 14 : 17) + c.credits*(compact ? 2.5 : 3) }));
+      for (let i=0;i<neuralNodes.length;i++) for (let j=i+1;j<neuralNodes.length;j++) {
+        const hi = selectedCourseId && (neuralNodes[i].id === selectedCourseId || neuralNodes[j].id === selectedCourseId);
+        ctx.strokeStyle = hi ? 'rgba(34,211,238,0.65)' : 'rgba(99,102,241,0.28)';
+        ctx.lineWidth = hi ? 2 : 1.3;
+        ctx.beginPath(); ctx.moveTo(neuralNodes[i].x,neuralNodes[i].y); ctx.lineTo(neuralNodes[j].x,neuralNodes[j].y); ctx.stroke();
+      }
       neuralNodes.forEach(n => {
+        const isSel = n.id === selectedCourseId;
         const col = n.mastery >= 80 ? '#10b981' : (n.mastery >= 70 ? '#6366f1' : '#f59e0b');
-        ctx.fillStyle = '#09090b'; ctx.strokeStyle = col; ctx.lineWidth = 2.5;
+        if (isSel) {
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI*2);
+          ctx.fillStyle = 'rgba(34,211,238,0.16)'; ctx.fill();
+        }
+        ctx.fillStyle = '#09090b'; ctx.strokeStyle = isSel ? '#22d3ee' : col; ctx.lineWidth = isSel ? 3 : 2.5;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${n.mastery}%`, n.x, n.y+4);
-        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 11px Inter, sans-serif'; ctx.fillText(n.name.split(' (')[0], n.x, n.y+n.r+14);
+        ctx.fillStyle = '#fff'; ctx.font = `bold ${compact ? 10 : 11}px Inter, sans-serif`; ctx.textAlign = 'center'; ctx.fillText(`${n.mastery}%`, n.x, n.y+4);
+        ctx.fillStyle = isSel ? '#67e8f9' : '#cbd5e1'; ctx.font = `600 ${compact ? 10 : 11}px Inter, sans-serif`;
+        const lbl = compact ? (COURSE_SHORT_LABELS[n.id] || n.name.split(' (')[0]) : n.name.split(' (')[0];
+        ctx.fillText(lbl, n.x, n.y+n.r+13);
       });
     }
+    window.addEventListener('resize', () => {
+      if (document.getElementById('tab-neural')?.classList.contains('active')) drawNeuralConstellation();
+    });
     document.getElementById('neuralCanvas').addEventListener('click', (e) => {
       const rect = e.target.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
-      const hit = neuralNodes.find(n => Math.hypot(n.x - x, n.y - y) <= n.r + 10);
-      if (hit) { const c = state.courses.find(i => i.id === hit.id); if (c) { c.mastery = Math.min(100, c.mastery + 3); saveState(); drawNeuralConstellation(); document.getElementById('selectedNodeInfo').textContent = `${c.name}: ${c.mastery}% (+3%)`; } }
+      const hit = neuralNodes.find(n => Math.hypot(n.x - x, n.y - y) <= n.r + 14);
+      if (hit) {
+        const c = state.courses.find(i => i.id === hit.id);
+        if (c) {
+          selectedCourseId = c.id;
+          drawNeuralConstellation();
+          document.getElementById('selectedNodeInfo').textContent = `${c.name}: ${c.mastery}%`;
+          const bar = document.getElementById('neuralActionBar');
+          bar.classList.remove('hidden');
+          document.getElementById('neuralSelectedLabel').textContent = `Đang chọn: ${c.name} (${c.mastery}%)`;
+        }
+      }
+    });
+    document.getElementById('neuralBoostBtn').addEventListener('click', () => {
+      const c = state.courses.find(i => i.id === selectedCourseId); if (!c) return;
+      c.mastery = Math.min(100, c.mastery + 3); addXp(15, 5); saveState(); drawNeuralConstellation();
+      document.getElementById('selectedNodeInfo').textContent = `${c.name}: ${c.mastery}% (+3%)`;
+      document.getElementById('neuralSelectedLabel').textContent = `Đang chọn: ${c.name} (${c.mastery}%)`;
+      showToast(`Đã củng cố ${COURSE_SHORT_LABELS[c.id] || c.name} (+3% độ thuộc)!`);
+    });
+    document.getElementById('neuralJumpFcBtn').addEventListener('click', () => {
+      const sub = COURSE_FC_SUBJECT[selectedCourseId] || 'all';
+      fcSubjectFilter = sub;
+      const sel = document.getElementById('fcFilterSubject'); if (sel) sel.value = sub;
+      fcIndex = 0; fcFlipped = false; renderFlashcard();
+      document.getElementById('flashcardBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Đang lọc Flashcard môn: ${sub}`);
+    });
+    document.getElementById('neuralStartFocusBtn').addEventListener('click', () => {
+      const c = state.courses.find(i => i.id === selectedCourseId); if (!c) return;
+      launchSubjectFocus(c.name);
     });
 
     function score10to4(s) { if (s>=9) return 4; if (s>=8.5) return 3.7; if (s>=8) return 3.5; if (s>=7) return 3; if (s>=6.5) return 2.5; if (s>=5.5) return 2; return 1; }
@@ -1350,47 +1547,166 @@
       document.getElementById('gpaRankBadge').textContent = gpa >= 3.6 ? 'Học bổng Xuất sắc' : (gpa >= 3.2 ? 'Học bổng Giỏi' : 'Cần ≥ 3.2');
       list.querySelectorAll('[data-course-score]').forEach(inp => inp.addEventListener('change', () => { const c = state.courses.find(x => x.id === inp.dataset.courseScore); if (c) { c.score10 = Math.max(0, Math.min(10, Number(inp.value)||0)); saveState(); renderGpa(); } }));
     }
-    document.getElementById('simExtraHoursSlider').addEventListener('input', (e) => { state.simExtraHours = Number(e.target.value); saveState(); renderGpa(); });
+    document.getElementById('simExtraHoursSlider').addEventListener('input', (e) => { state.simExtraHours = Number(e.target.value); requestAnimationFrame(renderGpa); saveStateDebounced(220); });
 
     function toBionicHtml(text) {
       return escapeHtml(text).split(' ').map(w => { const k = Math.ceil(w.length * 0.45); return `<strong>${w.slice(0,k)}</strong>${w.slice(k)}`; }).join(' ');
     }
-    function renderFlashcard() {
-      if (!state.flashcards.length) return;
-      fcIndex = fcIndex % state.flashcards.length; const c = state.flashcards[fcIndex];
-      document.getElementById('fcCounter').textContent = `${fcIndex+1}/${state.flashcards.length}`;
-      document.getElementById('fcSideBadge').textContent = `${fcFlipped ? 'Đáp án' : 'Câu hỏi'} · ${c.subject} · Hộp ${c.box || 1}`;
-      const txt = fcFlipped ? c.back : c.front;
-      if (state.bionicMode) document.getElementById('fcText').innerHTML = toBionicHtml(txt);
-      else document.getElementById('fcText').textContent = txt;
-      document.getElementById('toggleBionicBtn').className = state.bionicMode ? 'px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold' : 'px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold';
+    function toClozeHtml(text) {
+      const raw = String(text || '');
+      if (/\{\{.+?\}\}/.test(raw)) {
+        return escapeHtml(raw).replace(/\{\{(.+?)\}\}/g, '<span class="cloze-chip" data-cloze="1">$1</span>');
+      }
+      const words = raw.split(/\s+/);
+      let masked = 0;
+      return words.map((w, idx) => {
+        const clean = w.replace(/[.,;:!?()]/g, '');
+        const isKey = (clean.length >= 5 || /\d/.test(clean)) && (idx % 3 === 1);
+        if (isKey && masked < Math.max(2, Math.ceil(words.length * 0.35))) {
+          masked++;
+          return `<span class="cloze-chip" data-cloze="1">${escapeHtml(w)}</span>`;
+        }
+        return escapeHtml(w);
+      }).join(' ');
     }
-    document.getElementById('flashcardBox').addEventListener('click', () => { fcFlipped = !fcFlipped; renderFlashcard(); });
-    document.getElementById('toggleBionicBtn').addEventListener('click', () => { state.bionicMode = !state.bionicMode; saveState(); renderFlashcard(); });
-    document.getElementById('speakCardBtn').addEventListener('click', () => { if (!window.speechSynthesis) return; const c = state.flashcards[fcIndex]; if (!c) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(fcFlipped ? c.back : c.front); u.lang = 'vi-VN'; window.speechSynthesis.speak(u); });
+    function getFcReadMode() {
+      if (state.fcReadMode) return state.fcReadMode;
+      return state.bionicMode ? 'bionic' : 'normal';
+    }
+    function isBlindSpotCard(c) {
+      const now = Date.now();
+      return (c.box || 1) <= 2 || (c.lapseCount || 0) > 0 || (c.nextReviewAt && c.nextReviewAt <= now);
+    }
+    function getFilteredFlashcards() {
+      if (fcSubjectFilter === 'all') return state.flashcards;
+      if (fcSubjectFilter === 'blindspot') {
+        return state.flashcards.filter(isBlindSpotCard).sort((a, b) => ((a.box || 1) - (b.box || 1)) || ((b.lapseCount || 0) - (a.lapseCount || 0)));
+      }
+      return state.flashcards.filter(c => (c.subject || '').toLowerCase() === fcSubjectFilter.toLowerCase());
+    }
+    function renderFlashcard() {
+      const deck = getFilteredFlashcards();
+      const mode = getFcReadMode();
+      const modeBtn = document.getElementById('toggleBionicBtn');
+      const modeLabels = { normal: 'Thường', bionic: 'Bionic', cloze: 'Đục lỗ' };
+      if (modeBtn) {
+        modeBtn.textContent = modeLabels[mode] || 'Bionic';
+        modeBtn.className = mode !== 'normal' ? 'px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold' : 'px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-[10px] font-bold';
+      }
+      if (!deck.length) {
+        document.getElementById('fcCounter').textContent = '0/0';
+        document.getElementById('fcSideBadge').textContent = fcSubjectFilter === 'blindspot' ? '🎉 Đã vá sạch toàn bộ lỗ hổng!' : `Chưa có thẻ môn ${fcSubjectFilter}`;
+        document.getElementById('fcText').textContent = fcSubjectFilter === 'blindspot' ? 'Mọi thẻ hiện tại đều đã vững. Chuyển về "Tất cả môn" hoặc thêm thẻ khó mới.' : 'Thêm thẻ mới ở biểu mẫu bên dưới hoặc chuyển về "Tất cả môn".';
+        return;
+      }
+      fcIndex = ((fcIndex % deck.length) + deck.length) % deck.length;
+      const c = deck[fcIndex];
+      document.getElementById('fcCounter').textContent = `${fcIndex+1}/${deck.length}`;
+      const skipped = fcSubjectFilter === 'blindspot' ? Math.max(0, state.flashcards.length - deck.length) : 0;
+      document.getElementById('fcSideBadge').textContent = `${fcFlipped ? 'Đáp án' : 'Câu hỏi'} · ${c.subject} · Hộp ${c.box || 1}${fcSubjectFilter === 'blindspot' ? ` · Bỏ qua ${skipped} thẻ vững` : ''}`;
+      const txt = fcFlipped ? c.back : c.front;
+      const fcEl = document.getElementById('fcText');
+      if (mode === 'cloze' && fcFlipped) fcEl.innerHTML = toClozeHtml(txt);
+      else if (mode === 'bionic') fcEl.innerHTML = toBionicHtml(txt);
+      else fcEl.textContent = txt.replace(/\{\{(.+?)\}\}/g, '$1');
+    }
+    document.getElementById('fcFilterSubject')?.addEventListener('change', (e) => {
+      fcSubjectFilter = e.target.value; fcIndex = 0; fcFlipped = false;
+      const subSel = document.getElementById('fcSubjectInput');
+      if (subSel && fcSubjectFilter !== 'all' && fcSubjectFilter !== 'blindspot') subSel.value = fcSubjectFilter;
+      renderFlashcard();
+    });
+    document.getElementById('flashcardBox').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cloze]');
+      if (chip) { chip.classList.toggle('revealed'); return; }
+      fcFlipped = !fcFlipped; renderFlashcard();
+    });
+    (function bindFcSwipe() {
+      let sx = 0, sy = 0, swiping = false;
+      const box = document.getElementById('flashcardBox');
+      box.addEventListener('touchstart', (e) => {
+        if (!e.touches.length) return;
+        const x = e.touches[0].clientX;
+        if (x < 28 || x > window.innerWidth - 28) { swiping = false; return; }
+        sx = x; sy = e.touches[0].clientY; swiping = true;
+        box.style.transition = 'none';
+      }, { passive: true });
+      box.addEventListener('touchmove', (e) => {
+        if (!swiping || !e.touches.length) return;
+        const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+        if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const shift = Math.max(-28, Math.min(28, dx * 0.25));
+          box.style.transform = `translate3d(${shift}px,0,0)`;
+        }
+      }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        box.style.transition = 'transform 0.18s ease-out';
+        box.style.transform = 'translate3d(0,0,0)';
+        if (!swiping || !e.changedTouches.length) return;
+        swiping = false;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        const deck = getFilteredFlashcards();
+        if (deck.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          fcIndex = (fcIndex + (dx < 0 ? 1 : deck.length - 1)) % deck.length;
+          fcFlipped = false; renderFlashcard();
+        }
+      }, { passive: true });
+    })();
+    document.getElementById('toggleBionicBtn').addEventListener('click', () => {
+      const order = ['normal', 'bionic', 'cloze'];
+      const next = order[(order.indexOf(getFcReadMode()) + 1) % order.length];
+      state.fcReadMode = next; state.bionicMode = (next === 'bionic');
+      saveState(); renderFlashcard();
+      showToast(next === 'cloze' ? 'Bật Đục lỗ từ khóa — chạm ô mờ để tự kiểm tra!' : (next === 'bionic' ? 'Bật đọc nhanh Bionic' : 'Chế độ đọc thường'));
+    });
+    document.getElementById('speakCardBtn').addEventListener('click', () => {
+      if (!window.speechSynthesis) return;
+      const deck = getFilteredFlashcards(); const c = deck[fcIndex]; if (!c) return;
+      if (gainNode && audioCtx) { try { gainNode.gain.setTargetAtTime(0.02, audioCtx.currentTime, 0.08); } catch (e) {} }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance((fcFlipped ? c.back : c.front).replace(/\{\{(.+?)\}\}/g, '$1'));
+      u.lang = 'vi-VN';
+      u.onend = () => { if (gainNode && audioCtx && soundNodes.length) { try { gainNode.gain.setTargetAtTime(Number(document.getElementById('soundVolume')?.value || 0.3) * 0.28, audioCtx.currentTime, 0.12); } catch (e) {} } };
+      window.speechSynthesis.speak(u);
+    });
     document.querySelectorAll('.fc-rate').forEach(btn => btn.addEventListener('click', () => {
-      const c = state.flashcards[fcIndex]; if (!c) return;
+      const deck = getFilteredFlashcards(); const c = deck[fcIndex]; if (!c) return;
       c.stability = c.stability || c.interval || 1;
       c.difficulty = c.difficulty || 5;
       if (btn.dataset.rate === 'hard') {
-        c.box = 1; c.difficulty = Math.min(10, c.difficulty + 1); c.stability = Math.max(1, +(c.stability * 0.6).toFixed(1));
+        c.box = 1; c.lapseCount = (c.lapseCount || 0) + 1; c.difficulty = Math.min(10, c.difficulty + 1); c.stability = Math.max(1, +(c.stability * 0.6).toFixed(1));
       } else if (btn.dataset.rate === 'good') {
-        c.box = Math.min(5, (c.box || 1) + 1); c.stability = +(c.stability * (2.2 - c.difficulty * 0.06)).toFixed(1);
+        c.box = Math.min(5, (c.box || 1) + 1); c.lapseCount = Math.max(0, (c.lapseCount || 0) - 1); c.stability = +(c.stability * (2.2 - c.difficulty * 0.06)).toFixed(1);
       } else {
-        c.box = 5; c.difficulty = Math.max(1, c.difficulty - 1); c.stability = +(c.stability * 2.8 + 1).toFixed(1);
+        c.box = 5; c.lapseCount = 0; c.difficulty = Math.max(1, c.difficulty - 1); c.stability = +(c.stability * 2.8 + 1).toFixed(1);
       }
       c.interval = Math.max(1, Math.round(c.stability));
-      fcFlipped = false; fcIndex = (fcIndex + 1) % state.flashcards.length; bumpTodayHeatmap(); saveState(); renderFlashcard();
+      c.nextReviewAt = Date.now() + c.interval * 86400000;
+      fcFlipped = false; fcIndex = (fcIndex + 1) % Math.max(1, getFilteredFlashcards().length); bumpTodayHeatmap(); saveState(); renderFlashcard();
       showToast(`FSRS: Lần ôn tiếp theo sau +${c.interval} ngày (Độ bền ${c.stability})`);
     }));
     document.getElementById('deleteCardBtn').addEventListener('click', () => {
       if (state.flashcards.length <= 1) { showToast('Cần giữ lại ít nhất 1 thẻ mẫu.'); return; }
-      state.flashcards.splice(fcIndex, 1); fcIndex = fcIndex % state.flashcards.length; fcFlipped = false;
+      const deck = getFilteredFlashcards(); const target = deck[fcIndex]; if (!target) return;
+      state.flashcards = state.flashcards.filter(x => x.id !== target.id);
+      fcIndex = 0; fcFlipped = false;
       saveState(); renderFlashcard(); showToast('Đã xóa thẻ Flashcard.');
     });
     document.getElementById('addCardForm').addEventListener('submit', (e) => {
-      e.preventDefault(); state.flashcards.push({ id: 'fc_'+Date.now(), subject: document.getElementById('fcSubjectInput').value, front: document.getElementById('fcFrontInput').value.trim(), back: document.getElementById('fcBackInput').value.trim(), interval: 1, box: 1 });
-      document.getElementById('addCardForm').reset(); fcIndex = state.flashcards.length - 1; fcFlipped = false; saveState(); renderFlashcard();
+      e.preventDefault();
+      const subj = document.getElementById('fcSubjectInput').value;
+      const newCard = { id: 'fc_'+Date.now(), subject: subj, front: document.getElementById('fcFrontInput').value.trim(), back: document.getElementById('fcBackInput').value.trim(), interval: 1, box: 1, stability: 1, difficulty: 5, lapseCount: 0, nextReviewAt: Date.now() };
+      state.flashcards.push(newCard);
+      document.getElementById('addCardForm').reset();
+      document.getElementById('fcSubjectInput').value = subj;
+      if (fcSubjectFilter !== 'all' && fcSubjectFilter !== 'blindspot' && fcSubjectFilter.toLowerCase() !== subj.toLowerCase()) {
+        fcSubjectFilter = subj;
+        const sel = document.getElementById('fcFilterSubject'); if (sel) sel.value = subj;
+      }
+      const deck = getFilteredFlashcards();
+      const idx = deck.findIndex(x => x.id === newCard.id);
+      fcIndex = idx >= 0 ? idx : 0; fcFlipped = false;
+      saveState(); renderFlashcard(); showToast(`Đã thêm thẻ vào môn ${subj}!`);
     });
 
     // ==================== TASKS, HEATMAP, TIMER & BINAURAL BEATS ====================
@@ -1427,14 +1743,24 @@
 
     let timerWork = 25, timerBreak = 5, isWork = true, seconds = 25 * 60, timerId = null;
     let audioCtx = null, soundNodes = [], gainNode = null;
+    function stopAmbientNodes() {
+      soundNodes.forEach(n => { try { if (n.stop) n.stop(); } catch (e) {} try { if (n.disconnect) n.disconnect(); } catch (e) {} });
+      soundNodes = [];
+    }
     function startAmbient(type) {
-      soundNodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} }); soundNodes = [];
+      stopAmbientNodes();
       document.querySelectorAll('.sound-btn').forEach(b => b.className = b.dataset.sound === type ? 'sound-btn py-1.5 rounded-lg text-[10px] font-semibold bg-zinc-900 dark:bg-indigo-600 text-white' : 'sound-btn py-1.5 rounded-lg text-[10px] font-semibold bg-zinc-100 dark:bg-zinc-800');
-      if (type === 'off') return;
+      if (type === 'off') {
+        if (gainNode && audioCtx) { try { gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05); } catch (e) {} }
+        return;
+      }
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === 'suspended') audioCtx.resume();
-        gainNode = audioCtx.createGain(); gainNode.gain.value = Number(document.getElementById('soundVolume').value) * 0.28; gainNode.connect(audioCtx.destination);
+        if (!audioCtx) { audioCtx = new Ctx(); }
+        if (!gainNode) { gainNode = audioCtx.createGain(); gainNode.gain.value = 0; gainNode.connect(audioCtx.destination); }
+        if (audioCtx.state !== 'running') { audioCtx.resume().catch(() => {}); }
+        const targetGain = Number(document.getElementById('soundVolume').value) * 0.28;
+        gainNode.gain.setTargetAtTime(targetGain, audioCtx.currentTime, 0.04);
         if (type === 'brown') {
           const buf = audioCtx.createBuffer(1, audioCtx.sampleRate*2, audioCtx.sampleRate), d = buf.getChannelData(0); let l = 0;
           for (let i=0;i<d.length;i++) { l = (l + 0.02*(Math.random()*2-1))/1.02; d[i] = l*3.2; }
@@ -1446,12 +1772,12 @@
           const oscL = audioCtx.createOscillator(), oscR = audioCtx.createOscillator();
           oscL.frequency.value = 200; oscR.frequency.value = 200 + diff;
           oscL.connect(merger, 0, 0); oscR.connect(merger, 0, 1);
-          oscL.start(); oscR.start(); soundNodes.push(oscL, oscR);
+          oscL.start(); oscR.start(); soundNodes.push(oscL, oscR, merger);
         }
       } catch (e) {}
     }
     document.querySelectorAll('.sound-btn').forEach(b => b.addEventListener('click', () => startAmbient(b.dataset.sound)));
-    document.getElementById('soundVolume').addEventListener('input', (e) => { if (gainNode) gainNode.gain.value = Number(e.target.value) * 0.28; });
+    document.getElementById('soundVolume').addEventListener('input', (e) => { if (gainNode && audioCtx) gainNode.gain.setTargetAtTime(Number(e.target.value) * 0.28, audioCtx.currentTime, 0.03); });
 
     function updateTimerUI() {
       const str = `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
@@ -1461,16 +1787,38 @@
       document.getElementById('sandglassBarWrap').classList.toggle('hidden', !state.sandglassMode);
       const t = state.tasks.find(x => !x.done); document.getElementById('zenTaskLabel').textContent = t ? t.title : 'Tập trung ôn thi học bổng PTIT';
     }
+    let timerEndAt = null, activeFocusSubject = '';
+    function syncWakeSafeTimer() {
+      if (!timerId || !timerEndAt) return;
+      const rem = Math.max(0, Math.ceil((timerEndAt - Date.now()) / 1000));
+      seconds = rem;
+      if (rem <= 0) {
+        clearInterval(timerId); timerId = null; timerEndAt = null;
+        if (isWork) { bumpTodayHeatmap(); showToast(`Xong ${timerWork}p tập trung${activeFocusSubject ? ' (' + activeFocusSubject + ')' : ''}!`); }
+        isWork = !isWork; seconds = (isWork ? timerWork : timerBreak) * 60;
+        document.getElementById('timerToggleBtn').innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i> Bắt đầu';
+        updateTimerUI(); if (typeof lucide !== 'undefined') lucide.createIcons();
+      } else { updateTimerUI(); }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncWakeSafeTimer(); });
     function toggleTimer() {
-      if (timerId) { clearInterval(timerId); timerId = null; document.getElementById('timerToggleBtn').innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i> Tiếp tục'; }
+      if (timerId) { clearInterval(timerId); timerId = null; timerEndAt = null; document.getElementById('timerToggleBtn').innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i> Tiếp tục'; }
       else {
+        timerEndAt = Date.now() + seconds * 1000;
         document.getElementById('timerToggleBtn').innerHTML = '<i data-lucide="pause" class="w-3.5 h-3.5"></i> Tạm dừng';
-        timerId = setInterval(() => {
-          if (seconds > 0) { seconds--; updateTimerUI(); }
-          else { clearInterval(timerId); timerId = null; if (isWork) { bumpTodayHeatmap(); showToast(`Xong ${timerWork}p tập trung!`); } isWork = !isWork; seconds = (isWork?timerWork:timerBreak)*60; document.getElementById('timerToggleBtn').innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i> Bắt đầu'; updateTimerUI(); if (typeof lucide !== 'undefined') lucide.createIcons(); }
-        }, 1000);
+        timerId = setInterval(syncWakeSafeTimer, 500);
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+    function launchSubjectFocus(subjectName) {
+      activeFocusSubject = subjectName || '';
+      if (timerId) { clearInterval(timerId); timerId = null; timerEndAt = null; }
+      isWork = true; seconds = timerWork * 60;
+      switchTab('tasks');
+      updateTimerUI();
+      if (activeFocusSubject) document.getElementById('zenTaskLabel').textContent = activeFocusSubject;
+      toggleTimer();
+      showToast(`Bắt đầu ${timerWork}p tập trung: ${activeFocusSubject || 'PTIT Deep Work'}`);
     }
     document.getElementById('timerToggleBtn').addEventListener('click', toggleTimer);
     document.getElementById('zenToggleBtn').addEventListener('click', toggleTimer);
@@ -1623,13 +1971,23 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rows = await res.json();
         if (!rows.length || !rows[0].data) { showToast('Chưa có bản lưu nào với Mã đồng bộ này.'); return; }
+        saveSafetySnapshot();
         const keepApi = state.api, keepCloud = state.cloud;
-        state = { ...structuredClone(defaultState), ...rows[0].data, api: keepApi, cloud: keepCloud };
+        state = deepMergeDefaults(defaultState, rows[0].data);
+        state.api = keepApi; state.cloud = keepCloud;
         saveState(); initAll(); showToast('Đã tải dữ liệu mới nhất từ Cloud!');
       } catch (e) { showToast(`Lỗi tải Cloud: ${e.message}`); }
     });
     document.getElementById('exportJsonBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'lich_vault.json'; a.click(); });
-    document.getElementById('importJsonInput').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = { ...structuredClone(defaultState), ...JSON.parse(r.result) }; saveState(); initAll(); showToast('Đã khôi phục Vault!'); } catch (err) {} }; r.readAsText(f); });
+    document.getElementById('importJsonInput').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { saveSafetySnapshot(); state = deepMergeDefaults(defaultState, JSON.parse(r.result)); saveState(); initAll(); showToast('Đã khôi phục Vault an toàn!'); } catch (err) { showToast('File JSON không hợp lệ.'); } }; r.readAsText(f); });
+    document.getElementById('rollbackSnapshotBtn')?.addEventListener('click', () => {
+      try {
+        const snap = localStorage.getItem(SNAPSHOT_KEY);
+        if (!snap) { showToast('Chưa có bản sao lưu trước đó.'); return; }
+        state = deepMergeDefaults(defaultState, JSON.parse(snap));
+        saveState(); initAll(); showToast('Đã khôi phục về trạng thái an toàn trước khi nhập!');
+      } catch (e) { showToast('Không thể khôi phục bản sao lưu.'); }
+    });
 
     // ==================== RPG PROFILE ENGINE ====================
     function renderProfile() {
@@ -1638,7 +1996,8 @@
       const level = Math.floor(p.xp / 200) + 1;
       const xpInLv = p.xp % 200;
       const xpPct = Math.round((xpInLv / 200) * 100);
-      const gpaVal = parseFloat(document.getElementById('gpa4Display')?.textContent) || 3.76;
+      const realCr = state.courses.reduce((s, c) => s + (c.credits || 0), 0);
+      const gpaVal = realCr ? state.courses.reduce((s, c) => s + score10to4(c.score10 || 0) * (c.credits || 0), 0) / realCr : 3.76;
       const rank = (level >= 10 && gpaVal >= 3.6) ? 'RANK SS' : (gpaVal >= 3.6 ? 'RANK S' : (gpaVal >= 3.2 ? 'RANK A' : (level >= 3 ? 'RANK B' : 'RANK C')));
 
       // Auto-reset Daily Quests when a new calendar day starts
@@ -1823,16 +2182,154 @@
     });
     document.getElementById('profileOpenSettingsBtn').addEventListener('click', openApiModal);
 
-    // ==================== iPHONE 15 PRO MAX TOUCH SWIPE (TODAY VIEW) ====================
-    let touchStartX = 0, touchStartY = 0;
+    // ==================== LIVE NOW / NEXT PTIT COUNTDOWN ENGINE ====================
+    let currentLiveSubject = '';
+    function parseTimeRangeMins(str) {
+      const m = String(str || '').match(/(\d{1,2}):(\d{2})\s*[-→]\s*(\d{1,2}):(\d{2})/);
+      if (!m) return null;
+      return [Number(m[1])*60 + Number(m[2]), Number(m[3])*60 + Number(m[4])];
+    }
+    function renderLiveNextCard() {
+      const dot = document.getElementById('liveStatusDot');
+      const lbl = document.getElementById('liveStatusLabel');
+      const titleEl = document.getElementById('liveNextTitle');
+      const metaEl = document.getElementById('liveNextMeta');
+      if (!lbl || !titleEl) return;
+      const now = new Date();
+      const todayIdx = (now.getDay() + 6) % 7;
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const allToday = [...(SCHOOL_SCHEDULES[state.activeWeek] || []), ...getStudyBlocks()]
+        .filter(b => b.day === todayIdx && !b.done)
+        .map(b => ({ ...b, range: parseTimeRangeMins(b.time) }))
+        .filter(b => b.range)
+        .sort((a, b) => a.range[0] - b.range[0]);
+      const ongoing = allToday.find(b => nowMin >= b.range[0] && nowMin < b.range[1]);
+      const upcoming = allToday.find(b => b.range[0] > nowMin);
+      if (ongoing) {
+        const left = ongoing.range[1] - nowMin;
+        currentLiveSubject = ongoing.title;
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0';
+        lbl.textContent = `Đang diễn ra · Còn ${left >= 60 ? Math.floor(left/60)+'h'+(left%60)+'p' : left+' phút'}`;
+        titleEl.textContent = ongoing.title;
+        metaEl.textContent = `${ongoing.time}${ongoing.sub ? ' · ' + ongoing.sub : ''}`;
+      } else if (upcoming) {
+        const wait = upcoming.range[0] - nowMin;
+        currentLiveSubject = upcoming.title;
+        dot.className = 'w-2 h-2 rounded-full bg-cyan-500 shrink-0';
+        lbl.textContent = `Ca tiếp theo lúc ${upcoming.time.split('-')[0].trim()} · Sau ${wait >= 60 ? Math.floor(wait/60)+'h'+(wait%60)+'p' : wait+' phút'}`;
+        titleEl.textContent = upcoming.title;
+        metaEl.textContent = `${upcoming.sub || upcoming.method || 'Tự học khoa học PTIT'}`;
+      } else {
+        const nextTask = state.tasks.find(t => !t.done);
+        currentLiveSubject = nextTask ? nextTask.title : 'Ôn tập nhẹ Flashcard PTIT';
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500 shrink-0';
+        lbl.textContent = 'Hôm nay đã xong các ca cố định';
+        titleEl.textContent = nextTask ? `Gợi ý: ${nextTask.title}` : 'Rảnh toàn bộ — Nghỉ ngơi hoặc ôn nhẹ';
+        metaEl.textContent = 'Chạm "Học ngay" để vào phiên Pomodoro 25 phút';
+      }
+      const sumEl = document.getElementById('compactControlSummary');
+      if (sumEl) {
+        const modeNames = { balanced: 'Xen kẽ', gpa_sprint: 'Nước rút GPA', deep_work: 'Ultradian 90/20' };
+        sumEl.textContent = `Não ${state.bioEnergy || 85}% · ${modeNames[state.activeMode] || 'Xen kẽ'} · Thống kê`;
+      }
+    }
+    document.getElementById('liveStartFocusBtn')?.addEventListener('click', () => launchSubjectFocus(currentLiveSubject));
+
+    // First-time onboarding strip
+    function renderOnboarding() {
+      const el = document.getElementById('onboardingStrip');
+      if (el) el.classList.toggle('hidden', Boolean(state.onboardingDone));
+    }
+    document.getElementById('dismissOnboardingBtn')?.addEventListener('click', () => {
+      state.onboardingDone = true; saveState(); renderOnboarding();
+    });
+
+    // Mobile collapsible advanced controls + mobile quick add
+    document.getElementById('toggleScheduleControlsBtn')?.addEventListener('click', () => {
+      const p = document.getElementById('scheduleAdvancedPanel');
+      const ch = document.getElementById('compactControlChevron');
+      if (!p) return;
+      const opening = p.classList.contains('hidden');
+      p.classList.toggle('hidden', !opening);
+      if (ch) ch.style.transform = opening ? 'rotate(180deg)' : '';
+    });
+    document.getElementById('mobileQuickAddBtn')?.addEventListener('click', () => document.getElementById('openAddBlockBtn')?.click());
+
+    // One-Handed Quick Action FAB (iPhone 15 Pro Max)
+    let fabOpen = false;
+    function setFabOpen(open) {
+      fabOpen = open;
+      document.getElementById('quickFabMenu')?.classList.toggle('hidden', !open);
+      const ic = document.getElementById('quickFabIcon');
+      if (ic) ic.style.transform = open ? 'rotate(45deg)' : '';
+    }
+    document.getElementById('quickFabBtn')?.addEventListener('click', () => setFabOpen(!fabOpen));
+    document.getElementById('fabAddBlockBtn')?.addEventListener('click', () => { setFabOpen(false); document.getElementById('openAddBlockBtn')?.click(); });
+    document.getElementById('fabQuickTaskBtn')?.addEventListener('click', () => {
+      setFabOpen(false); switchTab('tasks');
+      const sel = document.getElementById('newTaskQuad'); if (sel) sel.value = '2min';
+      const inp = document.getElementById('newTaskTitle'); if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+    document.getElementById('fabFocusNowBtn')?.addEventListener('click', () => { setFabOpen(false); launchSubjectFocus(currentLiveSubject); });
+
+    // ==================== iOS SAFARI VISUALVIEWPORT KEYBOARD & MODAL SCROLL LOCK ====================
+    function syncBodyScrollLock() {
+      const anyOpen = ['modulesModal','cmdModal','apiModal','blockModal','zenOverlay'].some(id => !document.getElementById(id)?.classList.contains('hidden'));
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+    const modalObserver = new MutationObserver(syncBodyScrollLock);
+    ['modulesModal','cmdModal','apiModal','blockModal','zenOverlay'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) modalObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+    if (window.visualViewport) {
+      const kbBar = document.getElementById('iosKbBar');
+      const updateVv = () => {
+        const vv = window.visualViewport;
+        document.documentElement.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+        const kbOpen = window.innerHeight - vv.height > 140;
+        const activeTag = document.activeElement?.tagName;
+        if (kbBar) {
+          if (kbOpen && (activeTag === 'INPUT' || activeTag === 'TEXTAREA')) {
+            kbBar.classList.remove('hidden');
+            kbBar.style.top = `${Math.round(vv.offsetTop + vv.height - 40)}px`;
+          } else {
+            kbBar.classList.add('hidden');
+          }
+        }
+      };
+      window.visualViewport.addEventListener('resize', updateVv);
+      window.visualViewport.addEventListener('scroll', updateVv);
+      document.addEventListener('focusout', () => setTimeout(updateVv, 120));
+      document.getElementById('iosKbDoneBtn')?.addEventListener('click', () => { document.activeElement?.blur(); kbBar?.classList.add('hidden'); });
+    }
+
+    // ==================== iPHONE 15 PRO MAX EDGE-SAFE GPU TOUCH SWIPE (TODAY VIEW) ====================
+    let touchStartX = 0, touchStartY = 0, validSwipeStart = false;
     const gridSwipeEl = document.getElementById('weeklyGrid');
     gridSwipeEl.addEventListener('touchstart', (e) => {
-      if (state.viewMode !== 'today' || !e.touches.length) return;
-      touchStartX = e.touches[0].clientX;
+      if (state.viewMode !== 'today' || !e.touches.length) { validSwipeStart = false; return; }
+      const x = e.touches[0].clientX;
+      if (x < 28 || x > window.innerWidth - 28) { validSwipeStart = false; return; }
+      validSwipeStart = true;
+      touchStartX = x;
       touchStartY = e.touches[0].clientY;
+      gridSwipeEl.style.transition = 'none';
+    }, { passive: true });
+    gridSwipeEl.addEventListener('touchmove', (e) => {
+      if (!validSwipeStart || state.viewMode !== 'today' || !e.touches.length) return;
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dx) > Math.abs(dy) * 1.25) {
+        const shift = Math.max(-28, Math.min(28, dx * 0.24));
+        gridSwipeEl.style.transform = `translate3d(${shift}px,0,0)`;
+      }
     }, { passive: true });
     gridSwipeEl.addEventListener('touchend', (e) => {
-      if (state.viewMode !== 'today' || !e.changedTouches.length) return;
+      gridSwipeEl.style.transition = 'transform 0.18s ease-out';
+      gridSwipeEl.style.transform = 'translate3d(0,0,0)';
+      if (!validSwipeStart || state.viewMode !== 'today' || !e.changedTouches.length) return;
+      validSwipeStart = false;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
@@ -1842,8 +2339,10 @@
     }, { passive: true });
 
     function initAll() {
-      applyTheme(); updateApiBadge(); updateBioEnergyUI(); renderTopSmartBanner(); renderSchedule(); renderTasks(); renderHeatmap(); renderGpa(); renderFlashcard(); renderCoach(); updateTimerUI(); renderProfile();
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+      applyTheme(); updateApiBadge(); updateBioEnergyUI(); renderOnboarding(); renderTopSmartBanner(); renderSchedule(); renderLiveNextCard(); renderTasks(); renderHeatmap(); renderGpa(); renderFlashcard(); renderCoach(); updateTimerUI(); renderProfile();
+      try { if (localStorage.getItem(SNAPSHOT_KEY)) document.getElementById('rollbackSnapshotBtn')?.classList.remove('hidden'); } catch (e) {}
+      setInterval(renderLiveNextCard, 60000);
+      refreshIcons();
     }
     initAll();
   </script>
